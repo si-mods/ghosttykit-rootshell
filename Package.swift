@@ -6,18 +6,12 @@ let package = Package(
     platforms: [.iOS(.v17), .macCatalyst(.v17), .visionOS(.v1)],
     products: [
         .library(name: "GhosttyKitAppStore", targets: ["GhosttyKitAppStore"]),
-        .library(name: "GhosttyKitStandalone", targets: ["GhosttyKitStandalone"]),
     ],
     targets: [
         .binaryTarget(
             name: "GhosttyKitAppStore",
-            url: "https://github.com/kitknox/ghosttykit-rootshell/releases/download/v0.2.26/GhosttyKitAppStore.xcframework.zip",
-            checksum: "a85cdba9a16ed14f7a7f9414c5cd04b97ab3585fdd7eb7590c440996ffdf5f56"
-        ),
-        .binaryTarget(
-            name: "GhosttyKitStandalone",
-            url: "https://github.com/kitknox/ghosttykit-rootshell/releases/download/v0.2.26/GhosttyKitStandalone.xcframework.zip",
-            checksum: "077819ea601a7ec3047f960f441577fa05ff7092e4dded583d4fc75ee53fbb7d"
+            url: "https://github.com/si-mods/ghosttykit-rootshell/releases/download/v0.3.0/GhosttyKitAppStore.xcframework.zip",
+            checksum: "5fa18889e398459689bcfaeb4d7d882848924f52076c52a9b82ca9e87ba711d5"
         ),
     ]
 )

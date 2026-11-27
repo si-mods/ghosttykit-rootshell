@@ -110,15 +110,15 @@ APPSTORE_CHECKSUM="$(swift package compute-checksum "$APPSTORE_ZIP")"
 STANDALONE_CHECKSUM="$(swift package compute-checksum "$STANDALONE_ZIP")"
 GHOSTTY_REVISION="$(git -C "$GHOSTTY_SOURCE" rev-parse HEAD)"
 
-RELEASE_ID="$(gh api repos/kitknox/ghosttykit-rootshell/releases \
+RELEASE_ID="$(gh api repos/si-mods/ghosttykit-rootshell/releases \
     --jq "map(select(.tag_name == \"$TAG\" and .draft == true))[0].id // empty")"
 if [[ -z "$RELEASE_ID" ]]; then
     gh release create "$TAG" "$APPSTORE_ZIP" "$STANDALONE_ZIP" \
-        --repo kitknox/ghosttykit-rootshell \
+        --repo si-mods/ghosttykit-rootshell \
         --draft \
         --title "GhosttyKit $VERSION" \
         --notes "Zig Ghostty revision: $GHOSTTY_REVISION"
-    RELEASE_ID="$(gh api repos/kitknox/ghosttykit-rootshell/releases \
+    RELEASE_ID="$(gh api repos/si-mods/ghosttykit-rootshell/releases \
         --jq "map(select(.tag_name == \"$TAG\" and .draft == true))[0].id // empty")"
 else
     echo "Resuming draft release $TAG ($RELEASE_ID)"
@@ -129,10 +129,10 @@ if [[ -z "$RELEASE_ID" ]]; then
 fi
 
 APPSTORE_ASSET_COUNT="$(gh api \
-    "repos/kitknox/ghosttykit-rootshell/releases/$RELEASE_ID" \
+    "repos/si-mods/ghosttykit-rootshell/releases/$RELEASE_ID" \
     --jq '[.assets[] | select(.name == "GhosttyKitAppStore.xcframework.zip")] | length')"
 STANDALONE_ASSET_COUNT="$(gh api \
-    "repos/kitknox/ghosttykit-rootshell/releases/$RELEASE_ID" \
+    "repos/si-mods/ghosttykit-rootshell/releases/$RELEASE_ID" \
     --jq '[.assets[] | select(.name == "GhosttyKitStandalone.xcframework.zip")] | length')"
 if [[ "$APPSTORE_ASSET_COUNT" != 1 || "$STANDALONE_ASSET_COUNT" != 1 ]]; then
     echo "ERROR: expected release assets were not uploaded exactly once; draft release was retained" >&2
@@ -153,12 +153,12 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "GhosttyKitAppStore",
-            url: "https://github.com/kitknox/ghosttykit-rootshell/releases/download/$TAG/GhosttyKitAppStore.xcframework.zip",
+            url: "https://github.com/si-mods/ghosttykit-rootshell/releases/download/$TAG/GhosttyKitAppStore.xcframework.zip",
             checksum: "$APPSTORE_CHECKSUM"
         ),
         .binaryTarget(
             name: "GhosttyKitStandalone",
-            url: "https://github.com/kitknox/ghosttykit-rootshell/releases/download/$TAG/GhosttyKitStandalone.xcframework.zip",
+            url: "https://github.com/si-mods/ghosttykit-rootshell/releases/download/$TAG/GhosttyKitStandalone.xcframework.zip",
             checksum: "$STANDALONE_CHECKSUM"
         ),
     ]
@@ -171,6 +171,6 @@ git -C "$PACKAGE_DIR" commit -m "Publish GhosttyKit $VERSION"
 git -C "$PACKAGE_DIR" tag "$TAG"
 BRANCH="$(git -C "$PACKAGE_DIR" branch --show-current)"
 git -C "$PACKAGE_DIR" push origin "$BRANCH" "$TAG"
-gh release edit "$TAG" --repo kitknox/ghosttykit-rootshell --draft=false
+gh release edit "$TAG" --repo si-mods/ghosttykit-rootshell --draft=false
 
 echo "Published GhosttyKit $VERSION from Ghostty $GHOSTTY_REVISION"
