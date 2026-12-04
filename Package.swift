@@ -10,8 +10,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "GhosttyKitAppStore",
-            url: "https://github.com/si-mods/ghosttykit-rootshell/releases/download/v0.3.0/GhosttyKitAppStore.xcframework.zip",
-            checksum: "5fa18889e398459689bcfaeb4d7d882848924f52076c52a9b82ca9e87ba711d5"
+            url: "https://github.com/si-mods/ghosttykit-rootshell/releases/download/v0.3.1/GhosttyKitAppStore.xcframework.zip",
+            checksum: "282b4f7760b23ef1ad5a52b6bfbb069095ca6ab54b3d7723cfd3fa1d7375a500"
         ),
     ]
 )
